@@ -84,6 +84,7 @@ body{padding:20px 16px 40px;max-width:1200px;margin:0 auto;box-sizing:border-box
 #pgames th:nth-child(1),#pgames td:nth-child(1){box-shadow:inset -1px 0 0 var(--color-border-line);}
 #pgames th:nth-child(2),#pgames td:nth-child(2){position:static;max-width:none;box-shadow:none;}
 .cc-long{display:none;}.cc-short{display:inline;}.cc-calc summary{display:list-item;}}
+@media (max-height:500px) and (pointer:coarse){.cc-close{font-size:.85rem;padding:5px 11px;}.cc-long{display:none;}.cc-short{display:inline;}.cc-calc summary{display:list-item;}}
 .cc [hidden]{display:none !important;}
 .cc-err{color:var(--color-bad);font-size:var(--cds-font-size-caption);}
 .cc-draft{color:var(--color-bad);font-size:var(--cds-font-size-caption);font-style:italic;margin:var(--cds-gap-xs) 0 0;}
@@ -490,7 +491,7 @@ document.querySelectorAll('.cc > section.cc-card, #pcards').forEach((s) => {
   s.append(p);
 });
 (() => {
-  const mq = window.matchMedia('(max-width:600px)');
+  const mq = window.matchMedia('(max-width:600px), (max-height:500px) and (pointer:coarse)');
   const mk = (nodes) => { const d = document.createElement('details'); d.className = 'cc-calc'; const sm = document.createElement('summary'); sm.textContent = 'Notes & calculations'; if (nodes[0].parentNode) nodes[0].before(d); d.append(sm, ...nodes); d.open = !mq.matches; return d; };
   window.CCN = { mk };
   document.querySelectorAll('.cc > section').forEach((sec) => { const ns = [...sec.querySelectorAll(':scope > .cc-note')]; if (ns.length) mk(ns); });
