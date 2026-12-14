@@ -85,6 +85,10 @@ body{padding:20px 16px 40px;max-width:1200px;margin:0 auto;box-sizing:border-box
 #pgames th:nth-child(2),#pgames td:nth-child(2){position:static;max-width:none;box-shadow:none;}
 .cc-long{display:none;}.cc-short{display:inline;}.cc-calc summary{display:list-item;}}
 @media (max-height:500px) and (pointer:coarse){.cc-close{font-size:.85rem;padding:5px 11px;}.cc-long{display:none;}.cc-short{display:inline;}.cc-calc summary{display:list-item;}}
+.cc-tap{margin:0 0 var(--cds-gap-sm);padding:8px 12px;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);color:var(--color-fg);background:color-mix(in srgb,#E0A030 16%,var(--color-panel));border-left:3px solid #E0A030;border-radius:var(--cds-radius);}
+.cc-more{text-align:right;font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);color:#2f6fb3;margin-top:6px;}
+.cc-pc{transition:transform .15s,box-shadow .15s;}
+@media (hover:hover){.cc-pc:not(.sel):hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.12);}}
 .cc [hidden]{display:none !important;}
 .cc-err{color:var(--color-bad);font-size:var(--cds-font-size-caption);}
 .cc-draft{color:var(--color-bad);font-size:var(--cds-font-size-caption);font-style:italic;margin:var(--cds-gap-xs) 0 0;}
@@ -209,7 +213,8 @@ body{padding:20px 16px 40px;max-width:1200px;margin:0 auto;box-sizing:border-box
   </section>
 
   <section id="pcards">
-    <h2>Players <span class="cc-note" style="font-weight:400">· per game · tap a card to filter</span></h2>
+    <h2>Players <span class="cc-note" style="font-weight:400">· per game</span></h2>
+    <p class="cc-tap">👆 Tap any player for game-by-game stats, four factors and his shot map.</p>
     <div class="cc-pcards" data-draw="pcards"></div>
   </section>
 
@@ -499,7 +504,7 @@ document.querySelectorAll('.cc > section.cc-card, #pcards').forEach((s) => {
 })();
 dash.onData(() => {
   const one = !!dash.params().player;
-  document.querySelectorAll('#top, #pcards > h2, #filters, #tiles, #teamseason, #gamelog, #players, #shot-opp, #shotmaps, #effort').forEach((s) => { s.hidden = one; });
+  document.querySelectorAll('#top, #pcards > h2, #pcards > .cc-tap, #filters, #tiles, #teamseason, #gamelog, #players, #shot-opp, #shotmaps, #effort').forEach((s) => { s.hidden = one; });
   const map = document.getElementById('shot-campo'), slot = document.getElementById('pshot-slot'), grid = document.querySelector('#shotmaps .cc-shgrid'), ps = document.getElementById('pshot');
   if (one) { if (map.parentNode !== slot) slot.append(map); } else if (map.parentNode !== grid) grid.prepend(map);
   ps.hidden = !one;
@@ -589,7 +594,7 @@ dash.draw('pcards', (el) => {
       const fl = p.game && gl[0] ? CC.d(gl[0].date) + ' vs ' + gl[0].opponent : rl || '';
       const f = document.createElement('div'); f.className = 'cc-hint'; f.style.fontStyle = 'normal'; f.style.color = 'var(--color-fg)'; f.textContent = 'Showing: ' + fl;
       card.append(h, hint, ...(fl ? [f] : []), s, f1, f2, f3);
-    } else card.append(h, s, f1, f2, f3);
+    } else { const mo = document.createElement('div'); mo.className = 'cc-more'; mo.textContent = 'View details ›'; card.append(h, s, f1, f2, f3, mo); }
     card.onclick = () => {
       const on = p.player !== r.player_id;
       document.querySelectorAll('[data-draw="f-player"]').forEach((x) => { x.value = on ? r.player_id : ''; });
